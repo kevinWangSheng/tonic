@@ -20,6 +20,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut client = GreeterClient::with_interceptor(channel, intercept);
 
     let request = tonic::Request::new(HelloRequest {
+        age: 25,
+        height: 180,
+        weight: 70,
         name: "Tonic".into(),
     });
 

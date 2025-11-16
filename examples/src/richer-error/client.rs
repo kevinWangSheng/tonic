@@ -18,6 +18,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         name: "".into(),
         // Name is too long
         // name: "some excessively long name".into(),
+        age: 25,
+        height: 180,
+        weight: 70,
     });
 
     let response = match client.say_hello(request).await {

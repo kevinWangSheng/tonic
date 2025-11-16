@@ -49,6 +49,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let request = tonic::Request::new(HelloRequest {
         name: "Tonic".into(),
+        age: 18,
+        height: 175,
+        weight: 70,
     });
 
     let response = client.say_hello(request).await?;
@@ -71,6 +74,9 @@ impl Greeter for MyGreeter {
 
         let reply = hello_world::HelloReply {
             message: format!("Hello {}!", request.into_inner().name),
+            age: 18,
+            height: 175,
+            weight: 70,
         };
         Ok(Response::new(reply))
     }

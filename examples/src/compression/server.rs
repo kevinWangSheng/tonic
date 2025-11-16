@@ -20,6 +20,9 @@ impl Greeter for MyGreeter {
         println!("Got a request from {:?}", request.remote_addr());
 
         let reply = hello_world::HelloReply {
+            age: 25,
+            height: 180,
+            weight: 70,
             message: format!("Hello {}!", request.into_inner().name),
         };
         Ok(Response::new(reply))

@@ -45,6 +45,9 @@ impl Greeter for MyGreeter {
     ) -> Result<Response<HelloReply>, Status> {
         let reply = hello_world::HelloReply {
             message: format!("Hello {}!", request.into_inner().name),
+            age: 25,
+            height: 180,
+            weight: 70,
         };
         Ok(Response::new(reply))
     }

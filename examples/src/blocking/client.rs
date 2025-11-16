@@ -42,6 +42,9 @@ fn main() -> Result<()> {
     let mut client = BlockingClient::connect("http://[::1]:50051")?;
 
     let request = tonic::Request::new(HelloRequest {
+        age: 25,
+        height: 180,
+        weight: 70,
         name: "Tonic".into(),
     });
 

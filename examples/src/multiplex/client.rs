@@ -21,6 +21,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let request = tonic::Request::new(HelloRequest {
         name: "Tonic".into(),
+        age: 25,
+        height: 180,
+        weight: 70,
     });
 
     let response = greeter_client.say_hello(request).await?;

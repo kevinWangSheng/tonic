@@ -19,7 +19,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 async fn say_hi(name: String) -> Result<(), Box<dyn std::error::Error>> {
     let mut client = GreeterClient::connect("http://[::1]:50051").await?;
 
-    let request = tonic::Request::new(HelloRequest { name });
+    let request = tonic::Request::new(HelloRequest {
+        name,
+        age: 25,
+        height: 180,
+        weight: 70,
+    });
 
     tracing::info!(
         message = "Sending request.",
